@@ -22,42 +22,72 @@ import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
+import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
+import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
 import CreditUsageBar from "../../../features/billing/components/CreditUsageBar";
+import { usePermissions } from "../../../features/roles/hooks/usePermissions";
+import type { PermissionModule } from "../../../features/roles/types";
 
-const menuItems = [
-  {
-    text: "Profile",
-    icon: <AccountCircleOutlinedIcon />,
-    color: "#7C4DFF",
-    onClick: (navigate: NavigateFunction) => {
-      navigate("/my-profile");
-    }
-  },
-  {
-    text: "View as Learner",
-    icon: <VisibilityOutlinedIcon />,
-    color: "#00BCD4",
-    onClick: () => {
-      window.open("https://practivo.net/", "_blank");
-    }
-  },
-  {
-    text: "Billing & Credits",
-    icon: <AutoAwesomeOutlinedIcon />,
-    color: "#4F39F6",
-    onClick: (navigate: NavigateFunction) => {
-      navigate("/billing");
-    }
-  },
-  {
-    text: "Account Setting",
-    icon: <PersonOutlineOutlinedIcon />,
-    color: "#4CAF50",
-    onClick: (navigate: NavigateFunction) => {
-      navigate("/profile");
-    }
-  },
-];
+const menuItems: {
+  text: string;
+  icon: React.ReactNode;
+  color: string;
+  onClick: (navigate: NavigateFunction) => void;
+  /** Only shown when the user's role can view this module. */
+  module?: PermissionModule;
+}[] = [
+    {
+      text: "Profile",
+      icon: <AccountCircleOutlinedIcon />,
+      color: "#7C4DFF",
+      onClick: (navigate: NavigateFunction) => {
+        navigate("/my-profile");
+      }
+    },
+    {
+      text: "Team & Roles",
+      icon: <GroupOutlinedIcon />,
+      color: "#F59E0B",
+      module: "team",
+      onClick: (navigate: NavigateFunction) => {
+        navigate("/team");
+      }
+    },
+    {
+      text: "Billing & Credits",
+      icon: <AutoAwesomeOutlinedIcon />,
+      color: "#4F39F6",
+      module: "billing",
+      onClick: (navigate: NavigateFunction) => {
+        navigate("/billing");
+      }
+    },
+    {
+      text: "View as Learner",
+      icon: <VisibilityOutlinedIcon />,
+      color: "#00BCD4",
+      onClick: () => {
+        window.open("https://practivo.net/", "_blank");
+      }
+    },
+    {
+      text: "Account Setting",
+      icon: <PersonOutlineOutlinedIcon />,
+      color: "#4CAF50",
+      onClick: (navigate: NavigateFunction) => {
+        navigate("/profile");
+      }
+    },
+    {
+      text: "Payment Settings",
+      icon: <PaymentsOutlinedIcon />,
+      color: "#10B981",
+      module: "billing",
+      onClick: (navigate: NavigateFunction) => {
+        navigate("/payment-settings");
+      }
+    },
+  ];
 
 const ProfileCenterPopup = () => {
   const [open, setOpen] = useState(false);
@@ -65,6 +95,7 @@ const ProfileCenterPopup = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { can } = usePermissions();
 
   const handleOpen = () => {
     setOpen(true);
@@ -266,7 +297,7 @@ const ProfileCenterPopup = () => {
 
           {/* Menu Items */}
           <List sx={{ width: "100%", padding: 0 }}>
-            {menuItems.map((item, index) => {
+            {menuItems.filter((item) => !item.module || can(item.module)).map((item) => {
               return (
                 <ListItemButton
                   key={item.text}

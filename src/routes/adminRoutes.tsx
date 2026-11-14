@@ -15,12 +15,13 @@ export const adminRoutes: Route[] = [
   {
     label: "My Courses",
     path: "/courses",
+    permission: { module: "courses" },
     icon: <LocalLibraryIcon />,
     children: [
       {
         path: "",
         element: (
-          <PrivateRoute allowedRoles={["admin"]}>
+          <PrivateRoute allowedRoles={["admin"]} permission={{ module: "courses" }}>
             <Courses />
           </PrivateRoute>
         ),
@@ -28,7 +29,7 @@ export const adminRoutes: Route[] = [
       {
         path: ":courseId",
         element: (
-          <PrivateRoute allowedRoles={["admin"]}>
+          <PrivateRoute allowedRoles={["admin"]} permission={{ module: "courses" }}>
             <EditCourse />
           </PrivateRoute>
         ),
@@ -36,7 +37,7 @@ export const adminRoutes: Route[] = [
       {
         path: "edit/:courseId",
         element: (
-          <PrivateRoute allowedRoles={["admin"]}>
+          <PrivateRoute allowedRoles={["admin"]} permission={{ module: "courses" }}>
             <EditCourse />
           </PrivateRoute>
         ),
@@ -45,7 +46,7 @@ export const adminRoutes: Route[] = [
       {
         path: "edit/questions",
         element: (
-          <PrivateRoute allowedRoles={["admin"]}>
+          <PrivateRoute allowedRoles={["admin"]} permission={{ module: "courses" }}>
             <CourseQuestionEdit />
           </PrivateRoute>
         ),
@@ -55,9 +56,10 @@ export const adminRoutes: Route[] = [
   {
     label: "My Bank",
     path: "/my-bank",
+    permission: { module: "questionBank" },
     icon: <Inventory2Icon fontSize="small" />,
     element: (
-      <PrivateRoute allowedRoles={["admin"]}>
+      <PrivateRoute allowedRoles={["admin"]} permission={{ module: "questionBank" }}>
         <ComingSoon
           title="My Bank"
           description="Your personal bank of questions and content will live here."
@@ -68,9 +70,10 @@ export const adminRoutes: Route[] = [
   {
     label: "Public Bank",
     path: "/public-bank",
+    permission: { module: "questionBank" },
     icon: <TravelExploreIcon fontSize="small" />,
     element: (
-      <PrivateRoute allowedRoles={["admin"]}>
+      <PrivateRoute allowedRoles={["admin"]} permission={{ module: "questionBank" }}>
         <ComingSoon
           title="Public Bank"
           description="Browse and reuse questions and content shared by the community."

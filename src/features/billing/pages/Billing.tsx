@@ -80,11 +80,7 @@ const Billing = () => {
   const transactions = txPage?.items ?? [];
 
   return (
-    <Box sx={{ p: { xs: 2, md: 4 }, display: "flex", flexDirection: "column", gap: 3 }}>
-      <Typography variant="h4" sx={{ fontWeight: "bold", color: "#333" }}>
-        Billing & Credits
-      </Typography>
-
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
       {/* Wallet */}
       <Paper elevation={0} sx={cardSx}>
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, mb: 2, flexWrap: "wrap" }}>

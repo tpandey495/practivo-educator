@@ -18,7 +18,6 @@ import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
-import PageToolbarLayout from "../../../components/ui/PageToolbarLayout";
 import { useAuth } from "../../../hooks/useAuth";
 import { useForgotPasswordMutation } from "../../auth/api/authApi";
 import { useUpdateProfileMutation } from "../api/userApi";
@@ -216,8 +215,7 @@ const Profile: React.FC = () => {
   }
 
   return (
-    <Box sx={{ p: { xs: 2, md: 3 }, maxWidth: 1100, mx: "auto" }}>
-      <PageToolbarLayout title="Profile" showActions={false}>
+    <Box>
         <Box sx={{ display: "grid", gap: 3 }}>
           {/* ===== Header card ===== */}
           <Paper elevation={0} sx={{ ...cardSx, p: 0, overflow: "hidden" }}>
@@ -386,7 +384,6 @@ const Profile: React.FC = () => {
             </Box>
           </Section>
         </Box>
-      </PageToolbarLayout>
 
       <Snackbar
         open={!!toast}

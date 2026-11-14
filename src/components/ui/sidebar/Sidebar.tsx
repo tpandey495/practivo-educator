@@ -9,10 +9,16 @@ import {
 } from "@mui/material";
 import { cloneElement, isValidElement, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { usePermissions } from "../../../features/roles/hooks/usePermissions";
 
-const SidebarMenu = ({ routes, open }: any) => {
+const SidebarMenu = ({ routes: allRoutes, open }: any) => {
   const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
   const navigate = useNavigate();
+  const { can } = usePermissions();
+  // Hide entries the user's role can't open
+  const routes = allRoutes.filter(
+    (route: any) => !route.permission || can(route.permission.module, route.permission.action)
+  );
   const isRouteActive = (route: any): boolean => {
     if (route.path) return location.pathname === route.path;
     if (route.children) {
