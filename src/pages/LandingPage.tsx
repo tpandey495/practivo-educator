@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
-  ArrowUpRight,
   Play,
   Check,
   Sparkles,
@@ -28,7 +27,8 @@ import {
 } from "lucide-react";
 import { Dialog, DialogContent, IconButton } from "@mui/material";
 import educatorImage from "../assets/educator.jpg";
-import Brand from "../components/common/Brand";
+import MarketingHeader from "../components/common/MarketingHeader";
+import MarketingFooter from "../components/common/MarketingFooter";
 import { useAuth } from "../hooks/useAuth";
 import "./LandingPage.css";
 
@@ -63,46 +63,7 @@ export default function LandingPage() {
 
   return (
     <div className="landing-page-root">
-      <header className="page-container site-header">
-        <Link to="/" aria-label="Practivo home" style={{ textDecoration: "none" }}>
-          <Brand to={null} />
-        </Link>
-        <nav className="nav-links" aria-label="Main navigation">
-          <a href="#how-it-works">How it works</a>
-          <a href="#features">Features</a>
-          <a href="#earn">
-            Earn with Practivo <ArrowUpRight size={12} style={{ display: "inline" }} />
-          </a>
-        </nav>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          {isLoggedIn ? (
-            <button
-              type="button"
-              className="landing-btn landing-btn-default"
-              onClick={() => navigate("/courses")}
-            >
-              Dashboard <ArrowRight size={14} />
-            </button>
-          ) : (
-            <>
-              <button
-                type="button"
-                className="landing-btn landing-btn-ghost header-login"
-                onClick={() => navigate("/login")}
-              >
-                Log in
-              </button>
-              <button
-                type="button"
-                className="landing-btn landing-btn-default"
-                onClick={() => navigate("/login")}
-              >
-                Get started <ArrowRight size={14} />
-              </button>
-            </>
-          )}
-        </div>
-      </header>
+      <MarketingHeader />
 
       <main>
         {/* Hero */}
@@ -637,17 +598,7 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="page-container footer">
-        <Link to="/" aria-label="Practivo home" style={{ textDecoration: "none" }}>
-          <Brand to={null} />
-        </Link>
-        <span>
-          © {new Date().getFullYear()} Practivo. Built for the way you teach.
-        </span>
-        <a className="footer-contact" href="mailto:contact@practivo.net">
-          contact@practivo.net
-        </a>
-      </footer>
+      <MarketingFooter />
 
       {/* Dialog Modals */}
       <Dialog

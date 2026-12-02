@@ -13,6 +13,9 @@ import WestIcon from "@mui/icons-material/West";
 import PublishButton from "@components/ui/PublishButton";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePublishCourseMutation } from "../api/courseApi";
+import { useState } from "react";
+import { useSubscription } from "../../subscription/hooks/useSubscription";
+import UpgradeToPublishDialog from "../../subscription/components/UpgradeToPublishDialog";
 
 
 // 1. Define the Props Interface
@@ -111,8 +114,15 @@ export const RightSideTools = ({
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [publishCourse, { isLoading }] = usePublishCourseMutation();
+  const { canPublish, isLoading: isCheckingPlan } = useSubscription();
+  const [showUpgrade, setShowUpgrade] = useState(false);
+
   const handlePublish = async () => {
     if (!courseId) return;
+    if (!canPublish) {
+      setShowUpgrade(true);
+      return;
+    }
 
     try {
       await publishCourse({
@@ -137,11 +147,12 @@ export const RightSideTools = ({
       {/* publish replaced btn  */}
       <Button variant="outlined" color="primary"
         onClick={handlePublish}
-        disabled={isLoading}
+        disabled={isLoading || isCheckingPlan}
 
       >
         Publish
       </Button>
+      <UpgradeToPublishDialog open={showUpgrade} onClose={() => setShowUpgrade(false)} />
       <Button
         variant="outlined"
         onClick={() => window.open(`https://practivo.net/practice/${courseId}`, '_blank')}

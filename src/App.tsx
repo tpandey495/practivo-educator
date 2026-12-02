@@ -9,18 +9,23 @@ import NotFound from "./pages/NotFound";
 import AdminGuard from "./layouts/AdminGuard";
 import PrivateRoute from "./layouts/PrivateRoute";
 import AccountLayout from "./layouts/AccountLayout";
-import AccountSettings from "./features/user/pages/AccountSettings";
 import Profile from "./features/user/pages/Profile";
 import Billing from "./features/billing/pages/Billing";
 import TeamAndRoles from "./features/roles/pages/TeamAndRoles";
 import PaymentSettings from "./features/payments/pages/PaymentSettings";
+import Plans from "./features/subscription/pages/Plans";
 
 import LandingPage from "./pages/LandingPage";
+import PricingPage from "./pages/PricingPage";
 
 const allRoutes = [
   {
     path: "/",
     element: <LandingPage />,
+  },
+  {
+    path: "/pricing",
+    element: <PricingPage />,
   },
   {
     path: "/dashboard",
@@ -45,6 +50,14 @@ const allRoutes = [
                 ),
               },
               {
+                path: "/plans",
+                element: (
+                  <PrivateRoute allowedRoles={["admin"]} permission={{ module: "billing" }}>
+                    <Plans />
+                  </PrivateRoute>
+                ),
+              },
+              {
                 path: "/billing",
                 element: (
                   <PrivateRoute allowedRoles={["admin"]} permission={{ module: "billing" }}>
@@ -65,14 +78,6 @@ const allRoutes = [
                 element: (
                   <PrivateRoute allowedRoles={["admin"]} permission={{ module: "team" }}>
                     <TeamAndRoles />
-                  </PrivateRoute>
-                ),
-              },
-              {
-                path: "/profile",
-                element: (
-                  <PrivateRoute allowedRoles={["admin"]}>
-                    <AccountSettings />
                   </PrivateRoute>
                 ),
               },

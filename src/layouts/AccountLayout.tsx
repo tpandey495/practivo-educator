@@ -1,10 +1,10 @@
 import { Box, Tab, Tabs, Typography } from "@mui/material";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
-import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
+import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import { usePermissions } from "../features/roles/hooks/usePermissions";
 import type { PermissionModule } from "../features/roles/types";
 
@@ -27,10 +27,11 @@ export const ACCOUNT_TABS: AccountTab[] = [
     icon: <AccountCircleOutlinedIcon />,
   },
   {
-    path: "/profile",
-    label: "Account Settings",
-    description: "Manage commissions, payouts, preferences and your account.",
-    icon: <SettingsOutlinedIcon />,
+    path: "/plans",
+    label: "Plans & Subscription",
+    description: "Choose a plan to publish your courses, and manage your subscription.",
+    icon: <WorkspacePremiumOutlinedIcon />,
+    module: "billing",
   },
   {
     path: "/payment-settings",

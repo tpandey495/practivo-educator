@@ -17,13 +17,13 @@ import { useNavigate, NavigateFunction } from "react-router-dom";
 import { useAuth } from "../../../hooks/useAuth";
 
 import CloseIcon from "@mui/icons-material/Close";
-import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
+import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import CreditUsageBar from "../../../features/billing/components/CreditUsageBar";
 import { usePermissions } from "../../../features/roles/hooks/usePermissions";
 import type { PermissionModule } from "../../../features/roles/types";
@@ -45,12 +45,21 @@ const menuItems: {
       }
     },
     {
-      text: "Team & Roles",
-      icon: <GroupOutlinedIcon />,
-      color: "#F59E0B",
-      module: "team",
+      text: "Plans & Subscription",
+      icon: <WorkspacePremiumOutlinedIcon />,
+      color: "#EC4899",
+      module: "billing",
       onClick: (navigate: NavigateFunction) => {
-        navigate("/team");
+        navigate("/plans");
+      }
+    },
+    {
+      text: "Payment Settings",
+      icon: <PaymentsOutlinedIcon />,
+      color: "#10B981",
+      module: "billing",
+      onClick: (navigate: NavigateFunction) => {
+        navigate("/payment-settings");
       }
     },
     {
@@ -63,28 +72,20 @@ const menuItems: {
       }
     },
     {
+      text: "Team & Roles",
+      icon: <GroupOutlinedIcon />,
+      color: "#F59E0B",
+      module: "team",
+      onClick: (navigate: NavigateFunction) => {
+        navigate("/team");
+      }
+    },
+    {
       text: "View as Learner",
       icon: <VisibilityOutlinedIcon />,
       color: "#00BCD4",
       onClick: () => {
         window.open("https://practivo.net/", "_blank");
-      }
-    },
-    {
-      text: "Account Setting",
-      icon: <PersonOutlineOutlinedIcon />,
-      color: "#4CAF50",
-      onClick: (navigate: NavigateFunction) => {
-        navigate("/profile");
-      }
-    },
-    {
-      text: "Payment Settings",
-      icon: <PaymentsOutlinedIcon />,
-      color: "#10B981",
-      module: "billing",
-      onClick: (navigate: NavigateFunction) => {
-        navigate("/payment-settings");
       }
     },
   ];
